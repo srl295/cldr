@@ -77,16 +77,41 @@ public class CheckLocaleStatus {
     }
 
     private static void writeEntry(Entry<String,LocaleInfo> e) {
+        final LocaleInfo info = e.getValue();
         switch(mode) {
             case tsv:
-                break;
+                    System.out.println(
+                        notNullStr(info.original    )+"\t"+
+                        notNullStr(info.bcp47       )+"\t"+
+                        notNullStr(info.englishName )+"\t"+
+                        notNullStr(info.autonym     )+"\t"+
+                        notNullStr(info.haveData    )+"\t"+
+                        notNullStr(info.coverage    )+"\t"+
+                        notNullStr(info.purview     )+"\t"+
+                        notNullStr(info.localeNote)
+                    );
+                    break;
             default: throw new IllegalArgumentException(mode.name());
         }
+    }
+
+    private static String notNullStr(String s) {
+        if(s == null || s.isBlank()) return "-";
+        return s;
     }
 
     private static void writeHeader() {
         switch(mode) {
             case tsv:
+                System.out.println("ORIGINAL\t"+
+                    "CLDR\t"+
+                    "BCP47\t"+
+                    "English\t"+
+                    "Autonym\t"+
+                    "CLDRData\t"+
+                    "CLDRCoverage\t"+
+                    "CLDRPurview\t"+
+                    "LocaleNote");
                 break;
             default: throw new IllegalArgumentException(mode.name());
         }
