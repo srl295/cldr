@@ -82,6 +82,7 @@ public class CheckLocaleStatus {
             case tsv:
                     System.out.println(
                         notNullStr(info.original    )+"\t"+
+                        notNullStr(info.cldrLocale    )+"\t"+
                         notNullStr(info.bcp47       )+"\t"+
                         notNullStr(info.englishName )+"\t"+
                         notNullStr(info.autonym     )+"\t"+
